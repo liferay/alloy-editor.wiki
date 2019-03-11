@@ -68,7 +68,7 @@ All methods should be documented, following [Google's format](https://github.com
 
 # Publishing a new release on the active development branch ("master")
 
-Collaborators with publish permissions should follow these steps.
+These instructions show the steps require to publish a new version on the active development branch (that is, "master", which currently corresponds to the v2.x series of releases). Later on in the document we describe how to produce a release on the previous branch (currently, the v1.x series of releases) in order to create a bug-fix release.
 
 ## 0. Update the `master` branch
 
@@ -83,7 +83,7 @@ git pull upstream master
 npm run checkFormat # fix with `npm run format` if necessary
 npm run lint:quiet
 npm run build
-npm run test
+npm run test # or npm run test:debug to inspect full log in browser console
 ```
 
 ## 2. Create new maintenance branches, if appropriate
@@ -161,6 +161,77 @@ git push upstream stable
 ```
 
 ## 11. Update GitHub release information using the pushed vX.X.X tag and the appropriate portion of CHANGELOG.md
+
+See [the Releases listing](https://github.com/liferay/alloy-editor/releases) on GitHub.
+
+# Publishing a new release on the prior maintenance branch (currently, "1.x")
+
+Rarely, we may need to create a release on the previous release branch (currently, the "1.x" series of releases) in order to backport a bug-fix. The steps are similar to those described above in *Publishing a new release on the active development branch ("master")*, but with some minor distinctions.
+
+## 0. Update the `1.x` branch
+
+```
+git checkout 1.x
+git pull upstream 1.x
+```
+
+## 1. Update npm version
+
+```
+npm version --no-git-tag-version patch|minor # usually patch
+```
+
+**Note:** the use of `--no-git-tag-version` because we want to apply the tag only after we have updated the changelog and see our PR pass in CI.
+
+## 2. Run tests and build
+
+Note that unlike the "master" branch, the "1.x" branch only offer a "test" script and does not have scripts for formatting and linting. Also note that the build process uses Gulp directly
+
+```
+npm run test
+node_modules/.bin/gulp release # or just `gulp release`
+git add .
+git commit -m "Build Files (auto-generated)"
+```
+
+## 3. Update CHANGELOG.md
+
+Sadly, we've found that `github_changelog_generator` doesn't work very well for preparing maintenance updates on older branches (even when using various combinations of `--exclude-tags-regex`, `--release-branch`, `--due-tag`, `--future-release` and so on, changes made on the "master" branch end up getting inserted into the changelog inappropriate).
+
+As such, we have to update CHANGELOG.md by hand and commit the result. Fortunately, releases on this branch are rare and contain few changes, so this isn't too onerous.
+
+```
+$EDITOR CHANGELOG.md
+git commit -p -m "Update CHANGELOG for $VERSION release"
+```
+
+## 3. Send release PR to `1.x`
+
+## 4. Wait to see that all tests pass in CI and then merge
+
+## 5. Pull `1.x` locally
+
+```
+git pull --ff-only upstream 1.x
+```
+
+## 6. Publish npm modules and push tags
+
+```
+git tag $VERSION -m $VERSION
+npm publish
+git push upstream 1.x --follow-tags
+```
+
+## 7. Sync `1.x-stable` and `1.x`
+
+```
+git checkout 1.x-stable
+git merge 1.x # generally, will be a fast-forward merge
+git push upstream 1.x-stable
+```
+
+## 8. Update GitHub release information using the pushed vX.X.X tag and the appropriate portion of CHANGELOG.md
 
 See [the Releases listing](https://github.com/liferay/alloy-editor/releases) on GitHub.
 
