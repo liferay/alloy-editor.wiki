@@ -1,1 +1,1 @@
-Welcome to the alloy-editor wiki!
+* [Contributing](https://github.com/liferay/alloy-editor/wiki/Contributing)
