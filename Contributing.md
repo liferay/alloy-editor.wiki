@@ -66,7 +66,7 @@ TBD
 
 All methods should be documented, following [Google's format](https://github.com/google/closure-compiler/wiki/Annotating-JavaScript-for-the-Closure-Compiler).
 
-# Releasing
+# Publishing a new release on the active development branch ("master")
 
 Collaborators with publish permissions should follow these steps.
 
