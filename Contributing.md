@@ -12,8 +12,8 @@ TBD
 
 * `master`: active development branch.
 * `stable`: points to the latest release; may be used as a base for preparing urgent hotfix releases.
-* `1.x`: previous active development branch for prior major version (1.x series, unlikely to be updated).
-* `1.x-stable`: points to the latest 1.x release (unlikely to be updated).
+* `1.x`: previous active development branch for prior major version (1.x series, less frequently updated, generally only with bug-fixes).
+* `1.x-stable`: points to the latest 1.x release (less frequently updated).
 
 With each major version release, new maintenance branches are created, and future development continues on "master". For example, when 3.0 is released, we will create "2.x" and "2.x-stable" branches, and proceed with development on "master", updating "stable" with each 3.x.y release.
 
