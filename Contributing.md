@@ -80,7 +80,7 @@ git pull upstream master
 ## 1. Run formatting, lint, build, and tests locally as a sanity check
 
 ```
-npm run checkFormat # fix with `npm run format` if necessary
+npm run format:check # fix with `npm run format` if necessary
 npm run lint:quiet
 npm run build
 npm run test # or npm run test:debug to inspect full log in browser console
@@ -105,18 +105,17 @@ npm version --no-git-tag-version patch|minor|major
 
 **Note:** the use of `--no-git-tag-version` because we want to apply the tag only after we have updated the changelog and see our PR pass in CI.
 
-## 4. Generate changelog with [github_changelog_generator](https://github.com/skywinder/github-changelog-generator)
+## 4. Update the changelog
+
+Previously, we used [github_changelog_generator](https://github.com/skywinder/github-changelog-generator) to update the changelog but we encountered [a number of problems with it](https://github.com/liferay/liferay-js-themes-toolkit/issues/221) in various projects that involve multiple branches.
+
+Until we find a better place for it, the [liferay-js-themes-toolkit](https://github.com/liferay/liferay-js-themes-toolkit) has [a `changelog.js` script](https://raw.githubusercontent.com/liferay/liferay-js-themes-toolkit/master/scripts/changelog.js) that has no dependencies and which you can use to update the changelog:
 
 ```sh
-gem install github_changelog_generator # using `sudo` if necessary
-github_changelog_generator liferay/alloy-editor \
-  -t $GITHUB_ACCESS_TOKEN \
-  --base CHANGELOG-1.x.md \
-  --since-tag v1.5.19 \
-  --future-release $VERSION
+node changelog.js --version=$VERSION
 ```
 
-Where `$VERSION` is the version you are about to release and the `$GITHUB_ACCESS_TOKEN` can be generated at [github.com/settings/tokens/new](https://github.com/settings/tokens/new). The token only needs minimal capabilities ("repo:status", "repo_deployment", "public_repo" should suffice).
+Where `$VERSION` is the version you are about to release.
 
 ## 5. Commit changelog
 
@@ -138,7 +137,7 @@ git pull --ff-only upstream master
 ## 6. Rebuild the dist files
 
 ```
-npm run build
+yarn build
 ```
 
 ## 9. Publish npm modules and push release tags
@@ -196,14 +195,15 @@ git commit -m "Build Files (auto-generated)"
 
 ## 3. Update CHANGELOG.md
 
-Sadly, we've found that `github_changelog_generator` doesn't work very well for preparing maintenance updates on older branches (even when using various combinations of `--exclude-tags-regex`, `--release-branch`, `--due-tag`, `--future-release` and so on, changes made on the "master" branch end up getting inserted into the changelog inappropriate).
+Previously, we used [github_changelog_generator](https://github.com/skywinder/github-changelog-generator) to update the changelog but we encountered [a number of problems with it](https://github.com/liferay/liferay-js-themes-toolkit/issues/221) in various projects that involve multiple branches.
 
-As such, we have to update CHANGELOG.md by hand and commit the result. Fortunately, releases on this branch are rare and contain few changes, so this isn't too onerous.
+Until we find a better place for it, the [liferay-js-themes-toolkit](https://github.com/liferay/liferay-js-themes-toolkit) has [a `changelog.js` script](https://raw.githubusercontent.com/liferay/liferay-js-themes-toolkit/master/scripts/changelog.js) that has no dependencies and which you can use to update the changelog:
 
+```sh
+node changelog.js --version=$VERSION
 ```
-$EDITOR CHANGELOG.md
-git commit -p -m "Update CHANGELOG for $VERSION release"
-```
+
+Where `$VERSION` is the version you are about to release.
 
 ## 3. Send release PR to `1.x`
 
