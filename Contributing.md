@@ -117,11 +117,10 @@ node changelog.js --version=$VERSION
 
 Where `$VERSION` is the version you are about to release.
 
-## 5. Commit changelog
+## 5. Commit CHANGELOG.md and package.json
 
 ```
-git add CHANGELOG.md
-git commit -m "Updates CHANGELOG for vX.X.X"
+git commit -p -m "Prepare for vX.X.X release"
 ```
 
 ## 6. Send release PR to `master`
