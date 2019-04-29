@@ -70,6 +70,10 @@ All methods should be documented, following [Google's format](https://github.com
 
 These instructions show the steps require to publish a new version on the active development branch (that is, "master", which currently corresponds to the v2.x series of releases). Later on in the document we describe how to produce a release on the previous branch (currently, the v1.x series of releases) in order to create a bug-fix release.
 
+## Things to check before releasing
+
+- Are there any pending Crowdin translations that should be merged?
+
 ## 0. Update the `master` branch
 
 ```
