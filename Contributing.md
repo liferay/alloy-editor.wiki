@@ -72,7 +72,7 @@ These instructions show the steps require to publish a new version on the active
 
 ## Things to check before releasing
 
-- Are there any pending Crowdin translations that should be merged?
+- **Are there any pending Crowdin translations that should be merged?** If so, merge them using the "Squash and merge" button; by avoiding a merge commit, we keep a useless "New Crowdin translations" entry out of the changelog.
 
 ## 0. Update the `master` branch
 
