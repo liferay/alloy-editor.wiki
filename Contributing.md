@@ -37,8 +37,7 @@ With each major version release, new maintenance branches are created, and futur
 * All pull requests should be sent to the `master` branch. The `stable` branch always reflects the most recent release.
 * Any merged changes will remain in the `master` branch until the next scheduled release.
 * The only exception to this rule is for emergency hot fixes, in which case the pull request can be sent to the `stable` branch.
-* A Github issue should also be created for any bug fix or feature, this helps when generating the CHANGELOG.md file.
-* All commits in a given pull request should start with the `Fixes #xxx - ` message for traceability purposes.
+* All commits in a given pull request should start with the `fix:`, `chore:`, `refactor:`, `test:`, `perf:`, `doc:` etc, as per [the Conventional Commits guidelines](https://www.conventionalcommits.org/) for traceability purposes.
 
 ## Tests
 
@@ -53,14 +52,18 @@ This will run the complete test suite on Chrome. For a full test pass, you can a
 Additionally, you can also run the test suite via Saucelabs with the following npm script:
 
 ```
-npm testSaucelabs
+yarn test:saucelabs
 ```
 
 This last command is the one used by our CI integration.
 
 ## Formatting
 
-TBD
+```
+yarn format          # format all files
+yarn format:changed  # format changed files
+yarn format:check    # check the format of files but do not change them
+```
 
 ## JS Docs
 
@@ -127,39 +130,28 @@ Where `$VERSION` is the version you are about to release.
 git commit -p -m "Prepare for vX.X.X release"
 ```
 
-## 6. Send release PR to `master`
+## 6. Send release PR to `stable`
+
+```
+git push upstream master
+```
+
+You can now create a draft PR (proposing a merge of "master" into "stable"); **we won't actually merge this PR; we just want to see the CI pass**.
 
 ## 7. Wait to see that all tests pass in CI and then merge
 
-## 8. Pull `master` locally
-
-```
-git pull --ff-only upstream master
-```
-
-## 6. Rebuild the dist files
-
-```
-yarn build
-```
-
-## 9. Publish modules and push release tags
+Once we've seen the CI pass above, we can **close the PR without merging it** (it was already pushed to the "master" branch) and publish our tags.
 
 With a `$VERSION` of the format "vX.Y.Z" matching the one in the "package.json" file:
 
 ```
+git checkout stable
+git pull upstream stable
+git merge --ff-only master
 git tag $VERSION -m $VERSION
 npm publish --dry-run # Final sanity check.
 npm publish
 git push --follow-tags upstream
-```
-
-## 10. Sync `stable` and `master`
-
-```
-git checkout stable
-git merge master # generally, will be a fast-forward merge
-git push upstream stable
 ```
 
 ## 11. Update GitHub release information using the pushed vX.X.X tag and the appropriate portion of CHANGELOG.md
