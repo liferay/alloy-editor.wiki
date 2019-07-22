@@ -172,7 +172,7 @@ git pull upstream 1.x
 ## 1. Update npm version
 
 ```
-npm version --no-git-tag-version patch|minor # usually patch
+yarn version --no-git-tag-version patch|minor # usually patch
 ```
 
 **Note:** the use of `--no-git-tag-version` because we want to apply the tag only after we have updated the changelog and see our PR pass in CI.
@@ -182,7 +182,7 @@ npm version --no-git-tag-version patch|minor # usually patch
 Note that unlike the "master" branch, the "1.x" branch only offer a "test" script and does not have scripts for formatting and linting. Also note that the build process uses Gulp directly
 
 ```
-npm run test
+yarn test
 node_modules/.bin/gulp release # or just `gulp release`
 git add .
 git commit -m "Build Files (auto-generated)"
@@ -212,9 +212,11 @@ git pull --ff-only upstream 1.x
 
 ## 6. Publish npm modules and push tags
 
+**NOTE:** We publish 1.x branches using the "1.x" tag.
+
 ```
 git tag $VERSION -m $VERSION
-npm publish
+yarn publish --tag 1.x
 git push upstream 1.x --follow-tags
 ```
 
