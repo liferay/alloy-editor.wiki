@@ -150,7 +150,7 @@ git pull upstream stable
 git merge --ff-only master
 git tag $VERSION -m $VERSION
 npm publish --dry-run # Final sanity check.
-npm publish
+yarn publish
 git push --follow-tags upstream
 ```
 
