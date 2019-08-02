@@ -203,10 +203,15 @@ yarn version --[patch|minor] # usually patch
 
 ## 4. Send a draft PR to `1.x-stable`
 
-The purpose of this PR is to see all the tests pass in CI; you do not need to (and probably should not) actually merge it. Instead, close the PR and the push directly.
-
 ```
 git push upstream 1.x
+```
+
+Once you have pushed to 1.x, you will create a draft PR that proposes merging 1.x into 1.x-stable. The purpose of this PR is to see all the tests pass in CI; you do not need to (and probably should not) actually merge it.
+
+Instead, once the CI is green, close the PR and then push directly:
+
+```
 git checkout 1.x-stable
 git merge --ff-only 1.x
 git push upstream 1.x-stable --follow-tags
