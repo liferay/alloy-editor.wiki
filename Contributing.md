@@ -207,7 +207,7 @@ The purpose of this PR is to see all the tests pass in CI; you do not need to (a
 
 ```
 git push upstream 1.x
-git co 1.x-stable
+git checkout 1.x-stable
 git merge --ff-only 1.x
 git push upstream 1.x-stable --follow-tags
 ```
