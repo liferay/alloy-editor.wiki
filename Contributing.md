@@ -198,7 +198,7 @@ git add -p
 ## 3. Update npm version
 
 ```
-yarn version patch|minor # usually patch
+yarn version --[patch|minor] # usually patch
 ```
 
 ## 4. Send a draft PR to `1.x-stable`
