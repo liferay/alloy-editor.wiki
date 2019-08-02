@@ -169,26 +169,15 @@ git checkout 1.x
 git pull upstream 1.x
 ```
 
-## 1. Update npm version
+## 1. Run tests
 
-```
-yarn version --no-git-tag-version patch|minor # usually patch
-```
-
-**Note:** the use of `--no-git-tag-version` because we want to apply the tag only after we have updated the changelog and see our PR pass in CI.
-
-## 2. Run tests and build
-
-Note that unlike the "master" branch, the "1.x" branch only offer a "test" script and does not have scripts for formatting and linting. Also note that the build process uses Gulp directly
+Note that unlike the "master" branch, the "1.x" branch only offer a "test" script and does not have scripts for formatting and linting.
 
 ```
 yarn test
-node_modules/.bin/gulp release # or just `gulp release`
-git add .
-git commit -m "Build Files (auto-generated)"
 ```
 
-## 3. Update CHANGELOG.md
+## 2. Update CHANGELOG.md
 
 Previously, we used [github_changelog_generator](https://github.com/skywinder/github-changelog-generator) to update the changelog but we encountered [a number of problems with it](https://github.com/liferay/liferay-js-themes-toolkit/issues/221) in various projects that involve multiple branches.
 
@@ -200,35 +189,38 @@ node changelog.js --version=$VERSION
 
 Where `$VERSION` is the version you are about to release.
 
-## 3. Send release PR to `1.x`
+Review and stage the changes:
 
-## 4. Wait to see that all tests pass in CI and then merge
-
-## 5. Pull `1.x` locally
-
-```
-git pull --ff-only upstream 1.x
+```sh
+git add -p
 ```
 
-## 6. Publish npm modules and push tags
+## 3. Update npm version
+
+```
+yarn version patch|minor # usually patch
+```
+
+## 4. Send a draft PR to `1.x-stable`
+
+The purpose of this PR is to see all the tests pass in CI; you do not need to (and probably should not) actually merge it. Instead, close the PR and the push directly.
+
+```
+git push upstream 1.x
+git co 1.x-stable
+git merge --ff-only 1.x
+git push upstream 1.x-stable --follow-tags
+```
+
+## 5. Publish npm module
 
 **NOTE:** We publish 1.x branches using the "1.x" tag.
 
 ```
-git tag $VERSION -m $VERSION
 yarn publish --tag 1.x
-git push upstream 1.x --follow-tags
 ```
 
-## 7. Sync `1.x-stable` and `1.x`
-
-```
-git checkout 1.x-stable
-git merge 1.x # generally, will be a fast-forward merge
-git push upstream 1.x-stable
-```
-
-## 8. Update GitHub release information using the pushed vX.X.X tag and the appropriate portion of CHANGELOG.md
+## 6. Update GitHub release information using the pushed vX.X.X tag and the appropriate portion of CHANGELOG.md
 
 See [the Releases listing](https://github.com/liferay/alloy-editor/releases) on GitHub.
 
