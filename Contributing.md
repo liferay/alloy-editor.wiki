@@ -114,12 +114,8 @@ yarn version --no-git-tag-version --[patch|minor|major]
 
 ## 4. Update the changelog
 
-Previously, we used [github_changelog_generator](https://github.com/skywinder/github-changelog-generator) to update the changelog but we encountered [a number of problems with it](https://github.com/liferay/liferay-js-themes-toolkit/issues/221) in various projects that involve multiple branches.
-
-Until we find a better place for it, the [liferay-js-themes-toolkit](https://github.com/liferay/liferay-js-themes-toolkit) has [a `changelog.js` script](https://raw.githubusercontent.com/liferay/liferay-js-themes-toolkit/master/scripts/changelog.js) that has no dependencies and which you can use to update the changelog:
-
 ```sh
-node changelog.js --version=$VERSION
+npx liferay-changelog-generator --version=$VERSION
 ```
 
 Where `$VERSION` is the version you are about to release.
@@ -179,12 +175,8 @@ yarn test
 
 ## 2. Update CHANGELOG.md
 
-Previously, we used [github_changelog_generator](https://github.com/skywinder/github-changelog-generator) to update the changelog but we encountered [a number of problems with it](https://github.com/liferay/liferay-js-themes-toolkit/issues/221) in various projects that involve multiple branches.
-
-Until we find a better place for it, the [liferay-js-themes-toolkit](https://github.com/liferay/liferay-js-themes-toolkit) has [a `changelog.js` script](https://raw.githubusercontent.com/liferay/liferay-js-themes-toolkit/master/scripts/changelog.js) that has no dependencies and which you can use to update the changelog:
-
 ```sh
-node changelog.js --version=$VERSION
+npx liferay-changelog-generator --version=$VERSION
 ```
 
 Where `$VERSION` is the version you are about to release.
