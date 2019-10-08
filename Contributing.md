@@ -104,15 +104,7 @@ git push upstream 2.x
 git push upstream 2.x-stable
 ```
 
-## 3. Update
-
-```
-yarn version --no-git-tag-version --[patch|minor|major]
-```
-
-**Note:** the use of `--no-git-tag-version` because we want to apply the tag only after we have updated the changelog and see our PR pass in CI.
-
-## 4. Update [CHANGELOG.md](./CHANGELOG.md).
+## 3. Update [CHANGELOG.md](./CHANGELOG.md).
 
 ```sh
 npx liferay-changelog-generator --version=$VERSION
@@ -120,13 +112,13 @@ npx liferay-changelog-generator --version=$VERSION
 
 Where `$VERSION` is the version you are about to release.
 
-## 5. Review the changes.
+## 4. Review the changes.
 
 Use `git diff` to confirm that the CHANGELOG.md looks correct. Feel free to edit it if you want to make improvements. Then stage the changes:
 
         git add CHANGELOG.md
 
-## 6. Tag and publish the new release.
+## 5. Tag and publish the new release.
 
 Run `yarn version --minor` (or `--major`, or `--patch`, as appropriate).
 
@@ -134,11 +126,11 @@ This will update the package.json and create a tagged commit, including the upda
 
 We use [liferay-js-publish](https://github.com/liferay/liferay-npm-tools/tree/master/packages/liferay-js-publish) from the "postversion" script to take care of pushing to the repo, and actually publishing to the NPM registry; just follow the prompts.
 
-## 7.  Update the release notes.
+## 6.  Update the release notes.
 
 Take the new section from the top of the CHANGELOG and add it to [the release page](https://github.com/liferay/eslint-config-liferay/releases) on GitHub.
 
-## 8. Sanity check [the eslint-config-liferay page](https://www.npmjs.com/package/eslint-config-liferay) on npmjs.com
+## 7. Sanity check [the eslint-config-liferay page](https://www.npmjs.com/package/eslint-config-liferay) on npmjs.com
 
 Specifically, you should see the version you just released under the "Versions" tab on that page.
 
