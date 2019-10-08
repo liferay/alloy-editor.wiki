@@ -123,7 +123,7 @@ Where `$VERSION` is the version you are about to release.
 ## 5. Commit CHANGELOG.md and package.json
 
 ```
-git commit -p -m "Prepare for vX.X.X release"
+git commit -p -m "chore: prepare for vX.X.X release"
 ```
 
 ## 6. Send release PR to `stable`
