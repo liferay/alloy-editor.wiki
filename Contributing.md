@@ -104,7 +104,7 @@ git push upstream 2.x
 git push upstream 2.x-stable
 ```
 
-## 3. Update package.json version
+## 3. Update
 
 ```
 yarn version --no-git-tag-version --[patch|minor|major]
@@ -112,7 +112,7 @@ yarn version --no-git-tag-version --[patch|minor|major]
 
 **Note:** the use of `--no-git-tag-version` because we want to apply the tag only after we have updated the changelog and see our PR pass in CI.
 
-## 4. Update the changelog
+## 4. Update [CHANGELOG.md](./CHANGELOG.md).
 
 ```sh
 npx liferay-changelog-generator --version=$VERSION
@@ -120,39 +120,27 @@ npx liferay-changelog-generator --version=$VERSION
 
 Where `$VERSION` is the version you are about to release.
 
-## 5. Commit CHANGELOG.md and package.json
+## 5. Review the changes.
 
-```
-git commit -p -m "chore: prepare for vX.X.X release"
-```
+Use `git diff` to confirm that the CHANGELOG.md looks correct. Feel free to edit it if you want to make improvements. Then stage the changes:
 
-## 6. Send release PR to `stable`
+        git add CHANGELOG.md
 
-```
-git push upstream master
-```
+## 6. Tag and publish the new release.
 
-You can now create a draft PR (proposing a merge of "master" into "stable"); **we won't actually merge this PR; we just want to see the CI pass**.
+Run `yarn version --minor` (or `--major`, or `--patch`, as appropriate).
 
-## 7. Wait to see that all tests pass in CI and then merge
+This will update the package.json and create a tagged commit, including the updates to the CHANGELOG that you previously made.
 
-Once we've seen the CI pass above, we can **close the PR without merging it** (it was already pushed to the "master" branch) and publish our tags.
+We use [liferay-js-publish](https://github.com/liferay/liferay-npm-tools/tree/master/packages/liferay-js-publish) from the "postversion" script to take care of pushing to the repo, and actually publishing to the NPM registry; just follow the prompts.
 
-With a `$VERSION` of the format "vX.Y.Z" matching the one in the "package.json" file:
+## 7.  Update the release notes.
 
-```
-git checkout stable
-git pull upstream stable
-git merge --ff-only master
-git tag $VERSION -m $VERSION
-npm publish --dry-run # Final sanity check.
-yarn publish
-git push --follow-tags upstream
-```
+Take the new section from the top of the CHANGELOG and add it to [the release page](https://github.com/liferay/eslint-config-liferay/releases) on GitHub.
 
-## 11. Update GitHub release information using the pushed vX.X.X tag and the appropriate portion of CHANGELOG.md
+## 8. Sanity check [the eslint-config-liferay page](https://www.npmjs.com/package/eslint-config-liferay) on npmjs.com
 
-See [the Releases listing](https://github.com/liferay/alloy-editor/releases) on GitHub.
+Specifically, you should see the version you just released under the "Versions" tab on that page.
 
 # Publishing a new release on the prior maintenance branch (currently, "1.x")
 
