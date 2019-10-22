@@ -65,10 +65,6 @@ yarn format:changed  # format changed files
 yarn format:check    # check the format of files but do not change them
 ```
 
-## JS Docs
-
-All methods should be documented, following [Google's format](https://github.com/google/closure-compiler/wiki/Annotating-JavaScript-for-the-Closure-Compiler).
-
 # Publishing a new release on the active development branch ("master")
 
 These instructions show the steps require to publish a new version on the active development branch (that is, "master", which currently corresponds to the v2.x series of releases). Later on in the document we describe how to produce a release on the previous branch (currently, the v1.x series of releases) in order to create a bug-fix release.
