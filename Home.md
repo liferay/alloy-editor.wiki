@@ -1,2 +1,2 @@
 * [Contributing](https://github.com/liferay/alloy-editor/wiki/Contributing)
-* [Contributing](https://github.com/liferay/alloy-editor/wiki/Liferay-portal)
+* [Liferay Portal](https://github.com/liferay/alloy-editor/wiki/Liferay-portal)
