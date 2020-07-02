@@ -78,6 +78,7 @@ These instructions show the steps require to publish a new version on the active
 ```
 git checkout master
 git pull upstream master
+git submodule update
 ```
 
 ## 1. Run formatting, lint, build, and tests locally as a sanity check
