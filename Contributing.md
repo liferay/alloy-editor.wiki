@@ -125,7 +125,7 @@ We use [liferay-js-publish](https://github.com/liferay/liferay-npm-tools/tree/ma
 
 ## 6.  Update the release notes.
 
-Take the new section from the top of the CHANGELOG and add it to [the release page](https://github.com/liferay/eslint-config-liferay/releases) on GitHub.
+Take the new section from the top of the CHANGELOG and add it to [the release page](https://github.com/liferay/alloy-editor/releases) on GitHub.
 
 ## 7. Sanity check [the alloyeditor page](https://www.npmjs.com/package/alloyeditor) on npmjs.com
 
