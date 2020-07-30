@@ -22,7 +22,7 @@ With each major version release, new maintenance branches are created, and futur
 * [`dist/alloy-editor`](https://github.com/liferay/alloy-editor/tree/master/dist): target directory where bundles (alloy-editor-all.js and friends) are built.
 * [`lib/ckeditor`](https://github.com/liferay/alloy-editor/tree/master/lib/ckeditor): production-ready built files from the upstream CKEditor project.
 * [`lib/ckeditor-debug`](https://github.com/liferay/alloy-editor/tree/master/lib/ckeditor-debug): built-but-unminified files from the upstream CKEditor project.
-* [`lib/ckeditor-dev`](https://github.com/liferay/alloy-editor/tree/master/lib/ckeditor-dev): source files for building `lib/ckeditor` and `lib/ckeditor-debug`.
+* [`lib/ckeditor-dev`](https://github.com/liferay/alloy-editor/tree/master/lib/ckeditor-dev): source files for building `lib/ckeditor` and `lib/ckeditor-debug` (this is a submodule).
 * [`lib/lang`](https://github.com/liferay/alloy-editor/tree/master/lib/lang): language strings from upstream CKEditor project.
 * [`src/adapter/main.js`](https://github.com/liferay/alloy-editor/tree/master/src/adapter/main.js): defines the top-level `AlloyEditor` API.
 * [`src/assets/lang`](https://github.com/liferay/alloy-editor/tree/master/src/assets/lang): defines AlloyEditor-specific strings.
