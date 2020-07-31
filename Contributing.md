@@ -140,6 +140,7 @@ Rarely, we may need to create a release on the previous release branch (currentl
 ```
 git checkout 1.x
 git pull upstream 1.x
+git submodule update
 ```
 
 ## 1. Run tests
