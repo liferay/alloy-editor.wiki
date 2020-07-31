@@ -189,10 +189,10 @@ git push upstream 1.x-stable --follow-tags
 
 ## 5. Publish npm module
 
-**NOTE:** We publish 1.x branches using the "1.x" tag.
+**NOTE:** We publish 1.x branches using the "v1.x" tag.
 
 ```
-yarn publish --tag 1.x
+yarn publish --tag v1.x
 ```
 
 ## 6. Update GitHub release information using the pushed vX.X.X tag and the appropriate portion of CHANGELOG.md
