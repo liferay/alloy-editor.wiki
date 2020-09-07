@@ -175,10 +175,10 @@ git push upstream --tags --dry-run
 git push upstream --tags
 
 # Actually publish.
-yarn publish --tag pre
+yarn publish --tag prerelease
 
-# If you forget the "--tag", you'll have to add the "pre" tag...
-npm dist-tag add alloyeditor@2.11.14-pre.0 pre
+# If you forget the "--tag", you'll have to add the "prerelease" tag...
+npm dist-tag add alloyeditor@2.11.14-pre.0 prerelease
 
 # ... and put the "latest" tag back where it belongs.
 npm dist-tag add alloyeditor@2.11.13 latest
@@ -187,7 +187,7 @@ npm dist-tag add alloyeditor@2.11.13 latest
 git reset --hard upstream/master
 ```
 
-Remember to paste the release notes into [the release page](https://github.com/liferay/alloy-editor/releases) ([example](https://github.com/liferay/alloy-editor/releases/tag/v2.11.14-pre.0)), and verify the [npm registry page](https://www.npmjs.com/package/alloyeditor?activeTab=versions) to confirm that the "latest" and "pre" tags are pointing at the correct releases (ie. the previous stable release, and your pre-release, respectively).
+Remember to paste the release notes into [the release page](https://github.com/liferay/alloy-editor/releases) ([example](https://github.com/liferay/alloy-editor/releases/tag/v2.11.14-pre.0)), and verify the [npm registry page](https://www.npmjs.com/package/alloyeditor?activeTab=versions) to confirm that the "latest" and "prerelease" tags are pointing at the correct releases (ie. the previous stable release, and your pre-release, respectively).
 
 As noted inline, the above workflow can be modified to actually submit changes to the `master` branch. This is appropriate when you may want to do a series of pre-releases in succession, each building off the one before it.
 
