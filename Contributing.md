@@ -131,6 +131,63 @@ Take the new section from the top of the CHANGELOG and add it to [the release pa
 
 Specifically, you should see the version you just released under the "Versions" tab on that page.
 
+# Variation: publishing a "pre"-release from the `master` branch for testing purposes
+
+You may wish to publish a "pre"-release in order to test a specific PR before merging it. The following example assumes you have a local copy of the code on a branch in your repo (in this case, `pull/1425`).
+
+> :warning: This is an advanced method, so proceed with care.
+
+```
+# Must be on "master" branch or liferay-js-publish will panic.
+git checkout master
+
+# In order to produce a changelog, you must use commit message
+# in your merge commit that matches GitHub's format;
+# liferay-changelog-generator relies on this:
+#
+#     Merge pull request #1425 from NemethNorbert/LPS-120361
+#
+#         fix: correct toolbar misalignment when editor is rendered in modal
+#
+git merge --no-ff pull/1425
+
+# Update the changelog; note that prerelease version suffixes
+# start with "-pre.0":
+npx liferay-changelog-generator --version=v2.11.14-pre.0
+git add -p
+
+# Now cut the pre-release.
+# IMPORTANT: answer "n" at the prompt unless you want this
+# prerelease to go to master; for a "throwaway" test you
+# probably don't.
+#
+#     Push to upstream-rw/master? [y/n] n
+#
+yarn version --prepatch
+
+# Even if you don't merge to master, you still need the tag
+# to go to GitHub (we must not release code to npm without the
+# source being publicly available).
+#
+# So, say the "liferay" remote is called "upstream", do:
+git push upstream --tags --dry-run
+git push upstream --tags
+
+# Actually publish.
+yarn publish --tag pre
+
+# If you forget the "--tag", you'll have to add the "pre" tag...
+npm dist-tag add alloyeditor@2.11.14-pre.0 pre
+
+# ... and put the "latest" tag back where it belongs.
+npm dist-tag add alloyeditor@2.11.13 latest
+
+# Finally, make your master point back where it was before.
+git reset --hard upstream/master
+```
+
+As noted inline, the above workflow can be modified to actually submit changes to the `master` branch. This is appropriate when you may want to do a series of pre-releases in succession, each building off the one before it.
+
 # Publishing a new release on the prior maintenance branch (currently, "1.x")
 
 Rarely, we may need to create a release on the previous release branch (currently, the "1.x" series of releases) in order to backport a bug-fix. The steps are similar to those described above in *Publishing a new release on the active development branch ("master")*, but with some minor distinctions.
