@@ -169,7 +169,8 @@ yarn version --prepatch
 # to go to GitHub (we must not release code to npm without the
 # source being publicly available).
 #
-# So, say the "liferay" remote is called "upstream", do:
+# So, say the "liferay" remote is called "upstream", do the
+# following.
 git push upstream --tags --dry-run
 git push upstream --tags
 
@@ -185,6 +186,8 @@ npm dist-tag add alloyeditor@2.11.13 latest
 # Finally, make your master point back where it was before.
 git reset --hard upstream/master
 ```
+
+Remember to paste the release notes into [the release page](https://github.com/liferay/alloy-editor/releases) ([example](https://github.com/liferay/alloy-editor/releases/tag/v2.11.14-pre.0)), and verify the [npm registry page](https://www.npmjs.com/package/alloyeditor?activeTab=versions) to confirm that the "latest" and "pre" tags are pointing at the correct releases (ie. the previous stable release, and your pre-release, respectively).
 
 As noted inline, the above workflow can be modified to actually submit changes to the `master` branch. This is appropriate when you may want to do a series of pre-releases in succession, each building off the one before it.
 
