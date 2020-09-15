@@ -101,7 +101,7 @@ git push upstream 2.x
 git push upstream 2.x-stable
 ```
 
-## 3. Update [CHANGELOG.md](./CHANGELOG.md).
+## 3. Update [CHANGELOG.md](https://github.com/liferay/alloy-editor/blob/master/CHANGELOG.md).
 
 ```sh
 npx liferay-changelog-generator --version=$VERSION
