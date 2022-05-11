@@ -3,9 +3,35 @@
 If you wish to contribute to AlloyEditor these guidelines will be important for you. They cover instructions for setup, information on how the repository is organized, as well as contribution requirements.
 
 ## Setup
+Run all the following commands from the repository root directory.
 
-TBD
-
+### 1. Switch to nodejs v10
+We recommend using [`n` version manager](https://www.npmjs.com/package/n).
+```
+sudo n 10
+```
+### 2. Checkout repository
+```
+git checkout master
+git pull upstream master
+git submodule update
+```
+### 3. Clean repository
+```
+git clean -fdx 
+```
+### 4. Install all dependencies
+```
+yarn install
+```
+### 5. Build repository
+```
+yarn build
+```
+To check if the setup finalized correctly, you can run tests:
+```
+yarn test
+```
 ## Repo organization
 
 ### Branches
