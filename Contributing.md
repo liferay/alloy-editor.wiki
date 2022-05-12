@@ -3,31 +3,29 @@
 If you wish to contribute to AlloyEditor these guidelines will be important for you. They cover instructions for setup, information on how the repository is organized, as well as contribution requirements.
 
 ## Setup
-Run all the following commands from the repository root directory.
+Run following commands from the repository root directory:
 
-### 1. Switch to nodejs v10
-We recommend using [`n` version manager](https://www.npmjs.com/package/n).
-```
+
+```sh
+# Switch to nodejs v10
+# We recommend using the `n` version manager.
 sudo n 10
-```
-### 2. Checkout repository
-```
+
+# Checkout repository
 git checkout master
 git pull upstream master
 git submodule update
-```
-### 3. Clean repository
-```
+
+# Clean repository
 git clean -fdx 
-```
-### 4. Install all dependencies
-```
+
+# Install dependencies
 yarn install
-```
-### 5. Build repository
-```
+
+# Build repository
 yarn build
 ```
+
 To check if the setup finalized correctly, you can run tests:
 ```
 yarn test
@@ -95,59 +93,63 @@ yarn format:check    # check the format of files but do not change them
 
 These instructions show the steps require to publish a new version on the active development branch (that is, "master", which currently corresponds to the v2.x series of releases). Later on in the document we describe how to produce a release on the previous branch (currently, the v1.x series of releases) in order to create a bug-fix release.
 
-## Things to check before releasing
+### Before releasing
 
-- **Are there any pending Crowdin translations that should be merged?** If so, merge them using the "Squash and merge" button; by avoiding a merge commit, we keep a useless "New Crowdin translations" entry out of the changelog.
+- Are there any pending Crowdin translations that should be merged? If so, merge them using the "Squash and merge" button; by avoiding a merge commit, we keep a useless "New Crowdin translations" entry out of the changelog.
 
-## 0. Update the `master` branch
+### Releasing
+Run following commands from the repository root directory:
 
-```
+```sh
+# Update the `master` branch
 git checkout master
 git pull upstream master
 git submodule update
-```
 
-## 1. Run formatting, lint, build, and tests locally as a sanity check
-
-```
+# Run formatting, lint, build, and tests locally as a sanity check
 yarn format:check # fix with "yarn format" if necessary
 yarn lint:quiet
 yarn build
 yarn test # or "yarn test:debug" to inspect full log in browser console
-```
 
-## 2. Create new maintenance branches, if appropriate
-
-As noted above, *if and only if this is a major release*, this is also the time to create the corresponding maintenance branches:
-
-```
+# Create new maintenance branches, if appropriate
+# As noted above, *if and only if this is a major release*, this is also the time to create the corresponding maintenance branches:
 git branch 2.x
 git branch 2.x-stable
 git push upstream 2.x
 git push upstream 2.x-stable
-```
 
-## 3. Update [CHANGELOG.md](https://github.com/liferay/alloy-editor/blob/master/CHANGELOG.md).
-
-```sh
+# Update changelog
+# `$VERSION` is the version you are about to release
 npx liferay-changelog-generator --version=$VERSION
+
+# Review the changes.
+# Use `git diff` to confirm that the CHANGELOG.md looks correct. Feel free to edit it if you want to make improvements. Then stage the changes:
+git add CHANGELOG.md
+
+# Tag and publish the new release.
+yarn version --minor` # (or `--major`, or `--patch`, as appropriate).
 ```
-
-Where `$VERSION` is the version you are about to release.
-
-## 4. Review the changes.
-
-Use `git diff` to confirm that the CHANGELOG.md looks correct. Feel free to edit it if you want to make improvements. Then stage the changes:
-
-        git add CHANGELOG.md
-
-## 5. Tag and publish the new release.
-
-Run `yarn version --minor` (or `--major`, or `--patch`, as appropriate).
 
 This will update the package.json and create a tagged commit, including the updates to the CHANGELOG that you previously made.
 
 We use [liferay-js-publish](https://github.com/liferay/liferay-npm-tools/tree/master/packages/liferay-js-publish) from the "postversion" script to take care of pushing to the repo, and actually publishing to the NPM registry; just follow the prompts.
+
+### Updating Alloy Editor in DXP
+Before updating:
+- Checkout `upstream/master` branch
+- Run `ant all`
+
+Alloy Editor in DXP is implemented in the `frontend-editor-alloyeditor-web`. In the root of this module, run:
+```sh
+yarn add alloyeditor@$VERSION 
+```
+After this navigate to `/modules`:
+```sh
+# Clean up dependencies. This will update the yarn.lock file.
+yarn install
+npx yarn-deduplicate
+```
 
 ## 6.  Update the release notes.
 
